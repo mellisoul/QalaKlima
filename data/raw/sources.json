@@ -1,0 +1,72 @@
+{
+  "provider": "Open-Meteo Historical Weather API",
+  "model": "ECMWF / Copernicus Climate Change Service (C3S), ERA5",
+  "docs": "https://open-meteo.com/en/docs/historical-weather-api",
+  "era5_doi": "https://doi.org/10.24381/cds.adbb2d47",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Contains modified Copernicus Climate Change Service information, processed and distributed by Open-Meteo.",
+  "changes": "Selected three daily air-temperature fields and city locations, renamed fields and reshaped API JSON into CSV. Temperatures remain in degrees Celsius.",
+  "missing_representation": "An empty numeric CSV cell represents a null from the API.",
+  "retrieved_utc": "2026-12-11T09:18:21+00:00",
+  "start": "2015-01-01",
+  "end": "2026-12-05",
+  "csv_sha256": "f1adcb8b4d8c7b426179475e7d353f2124e11c46e6fdeff50cb1e18fd62b321b",
+  "daily_fields": {
+    "tmean": "temperature_2m_mean",
+    "tmin": "temperature_2m_min",
+    "tmax": "temperature_2m_max"
+  },
+  "cities": [
+    {
+      "city": "almaty",
+      "api_url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2389&longitude=76.8897&start_date=2015-01-01&end_date=2026-12-05&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max&timezone=Asia%2FAlmaty&models=era5",
+      "requested_latitude": 43.2389,
+      "requested_longitude": 76.8897,
+      "grid_latitude": 43.25,
+      "grid_longitude": 77.0,
+      "api_elevation_m": 817.0,
+      "api_timezone": "Asia/Almaty",
+      "response_utc_offset_seconds": 18000,
+      "rows": 4357,
+      "missing_values": {
+        "tmean": 0,
+        "tmin": 0,
+        "tmax": 0
+      }
+    },
+    {
+      "city": "astana",
+      "api_url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.1694&longitude=71.4491&start_date=2015-01-01&end_date=2026-12-05&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max&timezone=Asia%2FAlmaty&models=era5",
+      "requested_latitude": 51.1694,
+      "requested_longitude": 71.4491,
+      "grid_latitude": 51.25,
+      "grid_longitude": 71.5,
+      "api_elevation_m": 356.0,
+      "api_timezone": "Asia/Almaty",
+      "response_utc_offset_seconds": 18000,
+      "rows": 4357,
+      "missing_values": {
+        "tmean": 0,
+        "tmin": 0,
+        "tmax": 0
+      }
+    },
+    {
+      "city": "shymkent",
+      "api_url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.3417&longitude=69.5901&start_date=2015-01-01&end_date=2026-12-05&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max&timezone=Asia%2FAlmaty&models=era5",
+      "requested_latitude": 42.3417,
+      "requested_longitude": 69.5901,
+      "grid_latitude": 42.25,
+      "grid_longitude": 69.5,
+      "api_elevation_m": 548.0,
+      "api_timezone": "Asia/Almaty",
+      "response_utc_offset_seconds": 18000,
+      "rows": 4357,
+      "missing_values": {
+        "tmean": 0,
+        "tmin": 0,
+        "tmax": 0
+      }
+    }
+  ]
+}

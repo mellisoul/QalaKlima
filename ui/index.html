@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f34">
+  <title>QalaKlima · Температура атласы</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Шолуға өту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="QalaKlima, бет басы"><span class="brand-mark"><canvas data-icon="mountains" aria-hidden="true"></canvas></span><span>Qala<span class="brand-light">Klima</span></span></a>
+      <nav aria-label="Бөлімдер"><a href="#overview">Шолу</a><a href="#compare">Салыстыру</a><a href="#forecast">Болжам</a></nav>
+      <a class="source-nav" href="#data"><canvas data-icon="layers" aria-hidden="true"></canvas><span>Деректер</span></a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <div class="hero-copy"><div class="eyebrow hero-eyebrow"><span></span> Қазақстан қалалары</div>
+        <h1 id="hero-title">Температура атласы</h1>
+        <p>Алматы, Астана және Шымкенттің күндік температурасы мен жеті күндік болжамы.</p>
+      </div>
+    </section>
+    <div id="status" role="status">Деректер жүктелуде…</div>
+    <div id="load-error" role="alert" hidden><span></span> <button type="button" id="retry">Қайта жүктеу</button></div>
+    <div id="dashboard" hidden>
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="section-head">
+          <div><h2 id="overview-title">Климатқа шолу</h2><p class="period"><span id="selected-name"></span><span class="sep">/</span><span id="period"></span></p></div>
+          <div class="filters">
+            <label class="select-wrap"><canvas data-icon="pin" aria-hidden="true"></canvas><span class="sr">Қала</span><select id="city" aria-label="Қала"></select><i></i></label>
+            <label class="select-wrap"><canvas data-icon="calendar" aria-hidden="true"></canvas><span class="sr">Жыл</span><select id="year" aria-label="Жыл"></select><i></i></label>
+          </div>
+        </div>
+        <div class="kpis">
+          <article class="kpi"><div class="kpi-label"><span>Орташа температура</span><span class="icon-disc green"><canvas data-icon="thermo" aria-hidden="true"></canvas></span></div><strong id="mean-stat">—</strong><small>Күндік орташа мәндерден</small></article>
+          <article class="kpi"><div class="kpi-label"><span>Ең жоғары температура</span><span class="icon-disc orange"><canvas data-icon="up" aria-hidden="true"></canvas></span></div><strong id="max-stat">—</strong><small>Кезеңдегі максимум</small></article>
+          <article class="kpi"><div class="kpi-label"><span>Ең төмен температура</span><span class="icon-disc blue"><canvas data-icon="down" aria-hidden="true"></canvas></span></div><strong id="min-stat">—</strong><small>Кезеңдегі минимум</small></article>
+          <article class="kpi"><div class="kpi-label"><span>Ыстық күндер</span><span class="icon-disc yellow"><canvas data-icon="sun" aria-hidden="true"></canvas></span></div><strong id="hot-stat">—</strong><small>Ең жоғары мәні ≥ 30 °C</small></article>
+        </div>
+      </section>
+      <div class="analysis-grid">
+        <section class="panel trend" aria-labelledby="trend-title">
+          <div class="panel-head"><div><h3 id="trend-title">Айлық температура</h3><p id="trend-description"></p></div><button id="view-toggle" class="switch-view" type="button" aria-controls="chart-box month-table"><canvas data-icon="table" aria-hidden="true"></canvas><span>Кесте</span></button></div>
+          <div id="chart-box">
+            <div class="chart-wrap"><canvas id="monthly-chart" tabindex="0" aria-label="Айлық температура графигі. Айларды сол және оң жақ көрсеткімен таңдаңыз. Нақты мәндер кестеде де берілген."></canvas><div class="tooltip" id="chart-tip" hidden></div></div>
+            <div class="legend"><span><i class="line-key"></i>Орташа</span><span><i class="band-key"></i>Ең төмен және ең жоғары мән аралығы</span></div>
+          </div>
+          <div id="month-table" class="table-wrap" hidden><table><caption class="sr">Айлар бойынша температура, °C</caption><thead><tr><th>Ай</th><th>Орташа</th><th>Ең төмен</th><th>Ең жоғары</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section class="panel compare" id="compare" aria-labelledby="compare-title">
+          <div class="panel-head"><div><h3 id="compare-title">Қалаларды салыстыру</h3></div><span class="panel-icon"><canvas data-icon="bars" aria-hidden="true"></canvas></span></div>
+          <div class="compare-metrics" role="group" aria-label="Салыстыру көрсеткіші"><button data-metric="mean" type="button" aria-pressed="true">Орташа температура</button><button data-metric="hot_days" type="button" aria-pressed="false">Ыстық күндер</button></div>
+          <div id="compare-rows"></div><p class="compare-note" id="compare-note"></p>
+        </section>
+      </div>
+      <section id="forecast" class="forecast-section" aria-labelledby="forecast-title">
+        <div class="section-head"><div><h2 id="forecast-title">Жеті күндік болжам</h2><p id="forecast-note" class="period"></p></div></div>
+        <div class="forecast-grid">
+          <article class="panel forecast-card"><div class="panel-head"><div><h3>Күндік орташа температура</h3><p id="forecast-location"></p></div><span class="panel-icon"><canvas data-icon="trend" aria-hidden="true"></canvas></span></div><ol id="forecast-days"></ol></article>
+          <article class="panel models"><div class="panel-head"><div><h3>Болжам дәлдігі</h3><p>Орташа абсолют қате (MAE)</p></div></div><div id="model-rows"></div><p class="model-note" id="test-period"></p></article>
+        </div>
+      </section>
+      <section class="data-section" id="data" aria-labelledby="data-title">
+        <div><h2 id="data-title">Деректер мен талдау</h2><p id="source-summary"></p><a id="source-link" class="source-link" target="_blank" rel="noopener noreferrer"></a></div>
+        <div class="downloads"><a href="/download/analysis.ipynb" download><canvas data-icon="book" aria-hidden="true"></canvas>Jupyter ноутбугы</a><a href="/download/temperatures.csv" download><canvas data-icon="download" aria-hidden="true"></canvas>Деректер (CSV)</a></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
