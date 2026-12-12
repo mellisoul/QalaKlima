@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#113e49">
+  <title>QalaKlima · Климат есебі</title>
+  <link rel="icon" href="data:,"><link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Есеп мазмұнына өту</a>
+<aside class="sidebar" aria-label="Есепті басқару">
+  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>QalaKlima</a>
+  <nav aria-label="Есеп беттері">
+    <span class="rail-label">Есеп беттері</span>
+    <a href="#overview"><canvas data-icon="bars" aria-hidden="true"></canvas>Жалпы шолу</a>
+    <a href="#scenario"><canvas data-icon="trend" aria-hidden="true"></canvas>Болжамды есептеу</a>
+    <a href="#forecast"><canvas data-icon="calendar" aria-hidden="true"></canvas>Архив болжамы</a>
+    <a href="#data"><canvas data-icon="layers" aria-hidden="true"></canvas>Деректер</a>
+  </nav>
+  <div class="filter-box">
+    <div class="rail-label"><canvas data-icon="filters" aria-hidden="true"></canvas>Есеп сүзгілері</div>
+    <div class="filters">
+      <label for="city">Қала<span class="select-wrap"><select id="city" aria-label="Қала"></select><i></i></span></label>
+      <label for="year">Жыл<span class="select-wrap"><select id="year" aria-label="Жыл"></select><i></i></span></label>
+    </div>
+    <p>Жыл сүзгісі тарихи көрсеткіштерге қолданылады.</p>
+  </div>
+  <div class="rail-foot"><span class="database-dot"></span>ERA5 · Open-Meteo</div>
+</aside>
+<main id="workspace" tabindex="-1">
+  <header class="topbar"><div class="crumb"><canvas data-icon="layers" aria-hidden="true"></canvas><span>Климат есебі</span><i>/</i><strong id="crumb-page">Жалпы шолу</strong></div>
+    <button type="button" id="theme" aria-label="Түсті режим" title="Түсті режим"><canvas data-icon="moon" aria-hidden="true"></canvas></button></header>
+  <div class="content">
+    <div id="status" role="status">Деректер жүктелуде…</div>
+    <div id="load-error" role="alert" hidden><span></span> <button type="button" id="retry">Қайта жүктеу</button></div>
+    <div id="dashboard" hidden>
+      <div id="overview" data-page="Жалпы шолу">
+        <div class="page-heading"><div><h1>Қазақстан қалаларының климаты</h1><p><b id="selected-name"></b><span class="sep">/</span><span id="period"></span></p></div>
+          <a class="button primary heading-cta" href="#scenario"><canvas data-icon="trend" aria-hidden="true"></canvas>Болжамды есептеу</a></div>
+        <section id="statistics" class="kpis" aria-label="Кезеңнің негізгі көрсеткіштері">
+          <article class="kpi avg"><div class="kpi-label">Орташа температура<canvas data-icon="thermo" aria-hidden="true"></canvas></div><strong id="mean-stat">—</strong><small>Күндік орташа мәндерден</small></article>
+          <article class="kpi high"><div class="kpi-label">Ең жоғары температура<canvas data-icon="up" aria-hidden="true"></canvas></div><strong id="max-stat">—</strong><small>Кезеңдегі максимум</small></article>
+          <article class="kpi low"><div class="kpi-label">Ең төмен температура<canvas data-icon="down" aria-hidden="true"></canvas></div><strong id="min-stat">—</strong><small>Кезеңдегі минимум</small></article>
+          <article class="kpi hot"><div class="kpi-label">Ыстық күндер<canvas data-icon="sun" aria-hidden="true"></canvas></div><strong id="hot-stat">—</strong><small>Күндік максимум ≥ 30 °C</small></article>
+        </section>
+        <div class="analytics-grid">
+          <section class="panel trend" id="monthly" aria-labelledby="trend-title">
+            <div class="panel-head"><div><h2 id="trend-title">Айлық температура</h2><p id="trend-description"></p></div><button id="view-toggle" class="button light small" type="button" aria-controls="chart-box month-table"><canvas data-icon="table" aria-hidden="true"></canvas><span>Кесте</span></button></div>
+            <div id="chart-box"><div class="chart-wrap"><canvas id="monthly-chart" tabindex="0" aria-label="Айлық температура графигі. Айларды сол және оң жақ көрсеткілермен таңдаңыз. Нақты мәндер кестеде де берілген."></canvas><div class="tooltip" id="chart-tip" hidden></div></div>
+            <div class="legend"><span><i class="line-key"></i>Орташа</span><span><i class="band-key"></i>Ең төмен және ең жоғары мән аралығы</span></div></div>
+            <div id="month-table" class="table-wrap" hidden><table><caption class="sr">Айлық температура, °C</caption><thead><tr><th>Ай</th><th>Орташа</th><th>Ең төмен</th><th>Ең жоғары</th></tr></thead><tbody></tbody></table></div>
+          </section>
+          <section class="panel compare" id="compare" aria-labelledby="compare-title"><div class="panel-head"><div><h2 id="compare-title">Қалаларды салыстыру</h2><p>Таңдалған кезең бойынша</p></div></div>
+            <div class="compare-metrics" role="group" aria-label="Салыстыру көрсеткіші"><button data-metric="mean" type="button" aria-pressed="true">Орташа температура</button><button data-metric="hot_days" type="button" aria-pressed="false">Ыстық күндер</button></div>
+            <div id="compare-rows"></div><p class="compare-note" id="compare-note"></p>
+          </section>
+        </div>
+        <section class="panel map-panel" id="map" aria-labelledby="map-title"><div class="panel-head"><div><h2 id="map-title">Қалалар картасы</h2><p>Қаланы таңдаңыз, есептегі көрсеткіштер жаңарады.</p></div><span id="map-year" class="date-pill"></span></div>
+          <div class="map-frame"><div class="map-inner"><div class="map-label" aria-hidden="true">Қазақстан</div><div id="map-cities" aria-label="Картадан қала таңдау"></div><span class="compass" aria-hidden="true">N<i></i></span><a class="map-credit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></div></div>
+        </section>
+      </div>
+      <div id="scenario" data-page="Болжамды есептеу" hidden>
+        <div class="page-heading"><div><h1>Болжамды есептеу</h1><p>Қаланың жеті күндік орташа температурасын енгізіп, келесі аптаның болжамын алыңыз.</p></div></div>
+        <form id="scenario-form" class="panel scenario-form">
+          <div class="panel-head"><div><h2>Бастапқы деректер</h2><p>Алғашқы мәндер таңдалған қаланың соңғы жеті архив күнінен алынды.</p></div></div>
+          <div class="scenario-settings"><label for="scenario-city">Қала<select id="scenario-city"></select></label><label for="scenario-origin">Соңғы енгізілген күн<input type="date" id="scenario-origin" min="0001-01-07" max="9999-12-24" required></label></div>
+          <fieldset><legend>Күндік орташа температура, °C</legend><div id="scenario-inputs"></div></fieldset>
+          <div class="form-actions"><button type="submit" class="button primary" id="scenario-submit"><canvas data-icon="trend" aria-hidden="true"></canvas>Болжамды есептеу</button><button type="button" class="button light" id="scenario-reset">Архив мәндерін қайтару</button></div>
+          <p id="scenario-feedback" class="form-feedback" role="status"></p>
+        </form>
+        <section id="scenario-result" class="panel result-panel" aria-labelledby="result-title" hidden>
+          <div class="panel-head"><div><h2 id="result-title">Есептелген болжам</h2><p id="scenario-range"></p></div><span id="scenario-model" class="date-pill"></span></div>
+          <div class="result-chart"><canvas id="scenario-chart" role="img" aria-label="Енгізілген мәндер мен есептелген болжамның температура графигі. Нақты болжам графиктің төменгі жағында берілген."></canvas></div>
+          <div class="legend"><span><i class="line-key"></i>Енгізілген мәндер</span><span><i class="future-key"></i>Болжам</span></div>
+          <ol id="scenario-days" class="days-list"></ol>
+        </section>
+      </div>
+      <div id="forecast" data-page="Архив болжамы" hidden>
+        <div class="page-heading"><div><h1>Архив болжамы</h1><p>Ноутбукта сақталған жеті күндік болжам және модельдердің сынақ нәтижелері.</p></div><a class="button primary" href="#scenario">Болжамды есептеу</a></div>
+        <section class="panel forecast-panel" aria-labelledby="forecast-title"><div class="panel-head"><div><h2 id="forecast-title">Жеті күндік болжам</h2><p id="forecast-location"></p></div><span class="date-pill" id="forecast-range"></span></div><ol id="forecast-days" class="days-list"></ol><p id="forecast-note" class="footnote"></p></section>
+        <section class="panel models"><div class="panel-head"><div><h2>Болжам дәлдігі</h2><p>Орташа абсолют қате (MAE). Төмен мән дәлірек болжамды білдіреді.</p></div></div><div id="model-rows"></div><p id="test-period" class="model-note"></p></section>
+      </div>
+      <div id="data" data-page="Деректер" hidden>
+        <div class="page-heading"><div><h1>Деректер мен талдау</h1><p>Дереккөз, бастапқы кесте және есептеулерді қайталауға арналған ноутбук.</p></div></div>
+        <section class="panel source-panel"><div class="panel-head"><div><h2>Күндік температура архиві</h2><p id="source-summary"></p></div></div><p>Алматы, Астана және Шымкент бойынша күндік орташа, ең төмен және ең жоғары температура берілген. Өлшем бірлігі — °C.</p><a id="source-link" class="button light" target="_blank" rel="noopener noreferrer"></a></section>
+        <section class="panel downloads"><h2>Жоба файлдары</h2><a href="/download/analysis.ipynb" download><canvas data-icon="book" aria-hidden="true"></canvas><span><strong>Jupyter ноутбугы</strong><small>Өңдеу, модельді үйрету және бағалау</small></span><canvas data-icon="download" aria-hidden="true"></canvas></a><a href="/download/temperatures.csv" download><canvas data-icon="table" aria-hidden="true"></canvas><span><strong>Температура кестесі</strong><small>CSV · күндік деректер</small></span><canvas data-icon="download" aria-hidden="true"></canvas></a></section>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

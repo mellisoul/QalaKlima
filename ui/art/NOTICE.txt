@@ -1,0 +1,4 @@
+Map artwork was made from Natural Earth country boundaries (1:50m) and Shaded Relief (1:50m), in the public domain. https://www.naturalearthdata.com/
+
+The thermometer and snowflake illustrations are from Microsoft Fluent Emoji. https://github.com/microsoft/fluentui-emoji
+See fluent-LICENSE.txt for the MIT license.
